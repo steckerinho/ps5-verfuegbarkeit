@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS5-Verfügbarkeit</title>
+<style>
+  :root { --bg:#0f1115; --card:#1a1d24; --txt:#e8e8ea; --sub:#9aa0aa;
+          --ja:#1fae5b; --nein:#c0392b; --block:#d68910; --unklar:#5d6470; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--txt); }
+  header { padding:20px 16px 6px; }
+  h1 { margin:0; font-size:22px; }
+  #info { color:var(--sub); font-size:13px; margin-top:4px; }
+  #banner { display:none; margin:12px 16px 0; padding:14px; border-radius:10px; background:var(--ja); font-weight:700; }
+  #banner a { color:#fff; }
+  h2 { font-size:17px; margin:18px 16px 0; display:flex; justify-content:space-between; align-items:baseline; }
+  h2 small { color:var(--sub); font-weight:400; font-size:13px; }
+  ul { list-style:none; margin:0; padding:10px 16px 6px; display:flex; flex-direction:column; gap:8px; }
+  li { background:var(--card); border-radius:10px; padding:12px 14px; display:flex; align-items:center; gap:12px;
+       border-left:6px solid var(--unklar); }
+  li.ja { border-color:var(--ja); box-shadow:0 0 0 2px var(--ja); }
+  li.nein { border-color:var(--nein); }
+  li.blockiert { border-color:var(--block); }
+  .text { flex:1; min-width:0; }
+  .shop { font-weight:700; }
+  .modell { color:var(--sub); font-size:13px; }
+  .detail { color:var(--sub); font-size:11px; margin-top:3px; }
+  a.zustand { text-decoration:none; color:#fff; white-space:nowrap; padding:5px 10px; border-radius:20px;
+              font-size:13px; font-weight:600; background:var(--unklar); }
+  .ja a.zustand { background:var(--ja); }
+  .nein a.zustand { background:var(--nein); }
+  .blockiert a.zustand { background:var(--block); }
+  footer { color:var(--sub); font-size:12px; padding:0 16px 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎮 PS5-Verfügbarkeit</h1>
+  <div id="info">lädt …</div>
+</header>
+<div id="banner"></div>
+<div id="liste"></div>
+<footer>Wird automatisch etwa alle 5–15 Minuten geprüft. Diese Seite lädt sich jede Minute neu.<br>
+Grün = verfügbar · Rot = nicht verfügbar · Orange = Shop blockt die Abfrage · Grau = unklar</footer>
+<script>
+const TEXT = { ja:"verfügbar", nein:"nicht verfügbar", blockiert:"blockiert", unklar:"unklar" };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function laden() {
+  try {
+    const d = await (await fetch("status.json?t=" + Date.now(), { cache: "no-store" })).json();
+    const liste = d.produkte.slice().sort((a, b) => (b.zustand === "ja") - (a.zustand === "ja"));
+    const verf = liste.filter(p => p.zustand === "ja");
+    document.getElementById("info").textContent =
+      `Zuletzt geprüft: ${d.geprueft} Uhr · ${verf.length} von ${liste.length} verfügbar`;
+    const b = document.getElementById("banner");
+    b.style.display = verf.length ? "block" : "none";
+    b.innerHTML = "✅ Jetzt verfügbar: " + verf.map(p =>
+      `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}: ${esc(p.modell)}</a>`).join(" · ");
+    const KAT = [["Digital","🎮 PS5 Digital Edition (ohne Laufwerk)"],["Disc","💿 PS5 mit Laufwerk (Disc)"],["Pro","⭐ PS5 Pro"]];
+    const zeile = p => `
+      <li class="${esc(p.zustand)}">
+        <div class="text">
+          <div class="shop">${esc(p.name)}</div>
+          <div class="modell">${esc(p.modell)}</div>
+          <div class="detail">${p.seit ? "seit " + esc(p.seit) + " · " : ""}${esc(p.detail)}</div>
+        </div>
+        <a class="zustand" href="${esc(p.url)}" target="_blank" rel="noopener">${TEXT[p.zustand] || esc(p.zustand)}</a>
+      </li>`;
+    document.getElementById("liste").innerHTML = KAT.map(([k, titel]) => {
+      const teil = liste.filter(p => p.kategorie === k);
+      if (!teil.length) return "";
+      const n = teil.filter(p => p.zustand === "ja").length;
+      return `<h2>${titel}<small>${n ? n + " verfügbar" : "nicht verfügbar"}</small></h2><ul>${teil.map(zeile).join("")}</ul>`;
+    }).join("");
+  } catch (e) {
+    document.getElementById("info").textContent = "Noch keine Daten – die erste Prüfung läuft gleich.";
+  }
+}
+laden();
+setInterval(laden, 60000);
+</script>
+</body>
+</html>
