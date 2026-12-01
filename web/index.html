@@ -32,6 +32,16 @@
   .nein a.zustand { background:var(--nein); }
   .blockiert a.zustand { background:var(--block); }
   footer { color:var(--sub); font-size:12px; padding:0 16px 24px; }
+  .karte { background:var(--card); border-radius:12px; margin:12px 16px; padding:14px 16px; border-left:6px solid var(--nein); }
+  .karte.ok { border-color:var(--ja); box-shadow:0 0 0 2px var(--ja); }
+  .karte h2 { margin:0; font-size:18px; display:block; }
+  .zahl { font-size:15px; margin-top:6px; font-weight:600; }
+  .karte.ok .zahl { color:var(--ja); }
+  .karte:not(.ok) .zahl { color:#e57368; }
+  .karte ul { padding:8px 0 0; }
+  .karte li { background:#232731; border-left-color:var(--ja); }
+  a.alle { display:block; margin:18px 16px 8px; text-align:center; padding:12px; border-radius:10px;
+           background:#2c313b; color:var(--txt); text-decoration:none; font-weight:600; }
 </style>
 </head>
 <body>
@@ -39,39 +49,29 @@
   <h1>🎮 PS5-Verfügbarkeit</h1>
   <div id="info">lädt …</div>
 </header>
-<div id="banner"></div>
-<div id="liste"></div>
-<footer>Wird automatisch etwa alle 5–15 Minuten geprüft. Diese Seite lädt sich jede Minute neu.<br>
-Grün = verfügbar · Rot = nicht verfügbar · Orange = Shop blockt die Abfrage · Grau = unklar</footer>
+<div id="karten"></div>
+<a class="alle" href="alle.html">📋 Alle überwachten Shops und Seiten ansehen →</a>
+<footer>Wird automatisch etwa alle 5–15 Minuten geprüft. Diese Seite lädt sich jede Minute neu.</footer>
 <script>
-const TEXT = { ja:"verfügbar", nein:"nicht verfügbar", blockiert:"blockiert", unklar:"unklar" };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KAT = [["Digital","🎮 PS5 Digital Edition"],["Disc","💿 PS5 mit Laufwerk"],["Pro","⭐ PS5 Pro"]];
+const holen = async () => (await fetch("status.json?t=" + Date.now(), { cache: "no-store" })).json();
 async function laden() {
   try {
-    const d = await (await fetch("status.json?t=" + Date.now(), { cache: "no-store" })).json();
-    const liste = d.produkte.slice().sort((a, b) => (b.zustand === "ja") - (a.zustand === "ja"));
-    const verf = liste.filter(p => p.zustand === "ja");
-    document.getElementById("info").textContent =
-      `Zuletzt geprüft: ${d.geprueft} Uhr · ${verf.length} von ${liste.length} verfügbar`;
-    const b = document.getElementById("banner");
-    b.style.display = verf.length ? "block" : "none";
-    b.innerHTML = "✅ Jetzt verfügbar: " + verf.map(p =>
-      `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}: ${esc(p.modell)}</a>`).join(" · ");
-    const KAT = [["Digital","🎮 PS5 Digital Edition (ohne Laufwerk)"],["Disc","💿 PS5 mit Laufwerk (Disc)"],["Pro","⭐ PS5 Pro"]];
-    const zeile = p => `
-      <li class="${esc(p.zustand)}">
-        <div class="text">
-          <div class="shop">${esc(p.name)}</div>
+    const d = await holen();
+    const shops = new Set(d.produkte.map(p => p.name)).size;
+    document.getElementById("info").textContent = `Zuletzt geprüft: ${d.geprueft} Uhr · ${shops} Shops überwacht`;
+    document.getElementById("karten").innerHTML = KAT.map(([k, titel]) => {
+      const verf = d.produkte.filter(p => p.kategorie === k && p.zustand === "ja");
+      const anzahl = new Set(verf.map(p => p.name)).size;
+      const text = anzahl === 0 ? "Aktuell nirgends verfügbar"
+                 : `Verfügbar in aktuell ${anzahl} ${anzahl === 1 ? "Shop" : "Shops"}`;
+      const liste = verf.length ? "<ul>" + verf.map(p => `
+        <li class="ja"><div class="text"><div class="shop">${esc(p.name)}</div>
           <div class="modell">${esc(p.modell)}</div>
-          <div class="detail">${p.seit ? "seit " + esc(p.seit) + " · " : ""}${esc(p.detail)}</div>
-        </div>
-        <a class="zustand" href="${esc(p.url)}" target="_blank" rel="noopener">${TEXT[p.zustand] || esc(p.zustand)}</a>
-      </li>`;
-    document.getElementById("liste").innerHTML = KAT.map(([k, titel]) => {
-      const teil = liste.filter(p => p.kategorie === k);
-      if (!teil.length) return "";
-      const n = teil.filter(p => p.zustand === "ja").length;
-      return `<h2>${titel}<small>${n ? n + " verfügbar" : "nicht verfügbar"}</small></h2><ul>${teil.map(zeile).join("")}</ul>`;
+          <div class="detail">${p.seit ? "seit " + esc(p.seit) : ""}</div></div>
+          <a class="zustand" href="${esc(p.url)}" target="_blank" rel="noopener">Zum Shop →</a></li>`).join("") + "</ul>" : "";
+      return `<div class="karte ${anzahl ? "ok" : ""}"><h2>${titel}</h2><div class="zahl">${text}</div>${liste}</div>`;
     }).join("");
   } catch (e) {
     document.getElementById("info").textContent = "Noch keine Daten – die erste Prüfung läuft gleich.";
