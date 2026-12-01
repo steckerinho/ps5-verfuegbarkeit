@@ -18,14 +18,30 @@ NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "ps5-daniel-0165aa")   # leer = kein P
 PRODUKTE = [
     # (Kategorie, Shop, Variante, Produktseite)
     # ===================== PS5 DIGITAL (ohne Laufwerk) =====================
-    ("Digital", "PlayStation Direct", "Digital Edition 825 GB",
-     "https://direct.playstation.com/de-de/buy-consoles/playstation5-digital-edition-console-825-gb"),
-    ("Digital", "PlayStation Direct", "Digital Edition (Slim)",
-     "https://direct.playstation.com/de-de/buy-consoles/playstation5-digital-edition-console-model-group-slim"),
-    ("Digital", "PlayStation Direct", "Digital + 2 Controller",
-     "https://direct.playstation.com/de-de/buy-consoles/playstation5-digital-edition-two-dualsense-wireless-controllers-bundle"),
-    ("Digital", "PlayStation Direct", "Digital 825 GB + 2 Controller",
-     "https://direct.playstation.com/de-de/buy-consoles/playstation5-digital-edition-console-825-gb-two-dualsense-wireless-controllers-bundle"),
+    ("Digital", "PlayStation Store (Sony)", "Digital Edition 825 GB",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01916_79-PS5DIGITALKKBAEE"),
+    ("Digital", "PlayStation Store (Sony)", "Digital Edition (Slim)",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01834_87-PS5DIGITAL3PVB7E"),
+    ("Digital", "PlayStation Store (Sony)", "Digital 825 GB + 2 Controller",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01916_79-PS5DIGITAL2TALIE"),
+    ("Digital", "PlayStation Store (Sony)", "Digital (Slim) + 2 Controller",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01834_87-PS5DIGITALBHM35E"),
+    ("Digital", "PlayStation Store (Sony)", "Digital – EA SPORTS FC 26 Bundle",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01916_79-PS5DIGITALNKV6OE"),
+    ("Digital", "PlayStation Store (Sony)", "Digital – Fortnite Blühendes Chaos Bundle",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01916_79-PS5DIGITALKBNIIE"),
+    ("Digital", "PlayStation Store (Sony)", "Digital (Slim) – ASTRO BOT Bundle",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01834_87-PS5DIGITAL45YE5E"),
+    ("Digital", "PlayStation Store (Sony)", "Digital (Slim) – Call of Duty BO6 Bundle",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01834_87-PS5DIGITAL45KHKE"),
+    ("Digital", "PlayStation Store (Sony)", "Digital (Slim) – Fortnite Cobalt Star Bundle",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01834_87-PS5DIGITALCQQI7E"),
+    ("Digital", "PlayStation Store (Sony)", "Digital – Marvel's Wolverine Limited Bundle",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01916_79-PS5DIGITALSLOSSE"),
+    ("Digital", "PlayStation Store (Sony)", "Digital (Slim) – 30-Jahre-Jubiläum Bundle",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01834_87-PS5DIGITAL2B3XVE"),
+    ("Digital", "PlayStation Store (Sony)", "Digital (Slim) – generalüberholt",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE00234_23-PS5GRADEDDMBTOTE"),
     ("Digital", "MediaMarkt", "Digital (Slim) + 2. Controller",
      "https://www.mediamarkt.de/de/product/_sony-playstationr5-digital-edition-slim-bundle-mit-zweitem-dualsensetm-wireless-controller-2917490.html"),
     ("Digital", "Saturn", "Digital (Slim) + 2. Controller",
@@ -39,21 +55,43 @@ PRODUKTE = [
     ("Digital", "Caseking", "Slim Digital 825 GB",
      "https://www.caseking.de/sony-playstation-5-slim-digital-edition-825-gb-white/KSSP-006.html"),
     # ===================== PS5 MIT LAUFWERK (Disc) =====================
-    ("Disc", "PlayStation Direct", "PS5 1 TB",
-     "https://direct.playstation.com/de-de/buy-consoles/playstation5-console-1-tb"),
-    ("Disc", "PlayStation Direct", "PS5 (Slim)",
-     "https://direct.playstation.com/de-de/buy-consoles/playstation5-console-model-group-slim"),
-    ("Disc", "PlayStation Direct", "PS5 1 TB + 2 Controller",
-     "https://direct.playstation.com/de-de/buy-consoles/playstation5-console-1-tb-two-dualsense-wireless-controllers-bundle"),
+    ("Disc", "PlayStation Store (Sony)", "PS5 1 TB",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01929_59-PS5CONSOLEHB2OYE"),
+    ("Disc", "PlayStation Store (Sony)", "PS5 (Slim)",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01835_51-PS5CONSOLEDECL5E"),
+    ("Disc", "PlayStation Store (Sony)", "PS5 1 TB + 2 Controller",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01929_59-PS5CONSOLETAPQ3E"),
+    ("Disc", "PlayStation Store (Sony)", "PS5 (Slim) + 2 Controller",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01835_51-PS5CONSOLEXQCDWE"),
+    ("Disc", "PlayStation Store (Sony)", "PS5 1 TB – EA SPORTS FC 26 Bundle",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01929_59-PS5CONSOLEKOMN4E"),
+    ("Disc", "PlayStation Store (Sony)", "PS5 1 TB – Fortnite Blühendes Chaos Bundle",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01929_59-PS5CONSOLETBMPGE"),
+    ("Disc", "PlayStation Store (Sony)", "PS5 (Slim) – ASTRO BOT Bundle",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01835_51-PS5ASTROBO5LQOTE"),
+    ("Disc", "PlayStation Store (Sony)", "PS5 (Slim) – Call of Duty BO6 Bundle",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01835_51-PS5COD6BASNQZJTE"),
+    ("Disc", "PlayStation Store (Sony)", "PS5 (Slim) – Fortnite Cobalt Star Bundle",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01835_51-PS5FORTNIT3TFSFE"),
+    ("Disc", "PlayStation Store (Sony)", "PS5 (Slim) – Ghost of Yōtei Gold Bundle",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01835_51-PS5GOYGOLDYZWIJE"),
+    ("Disc", "PlayStation Store (Sony)", "PS5 (Slim) – PS Plus Premium 24 Monate Bundle",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01835_51-PS5PSPLUSSC2SDGE"),
+    ("Disc", "PlayStation Store (Sony)", "PS5 – generalüberholt",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01840_63-PS5GRADEDCEC7XZE"),
+    ("Disc", "PlayStation Store (Sony)", "PS5 (Slim) – generalüberholt",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE00233_59-PS5GRADEDCLIZSLE"),
     ("Disc", "Coolblue", "Slim Disc Edition",
      "https://www.coolblue.de/produkt/941835/playstation-5-slim-disc-edition.html"),
     ("Disc", "Galaxus", "Slim Disc Edition",
      "https://www.galaxus.de/de/product/sony-playstation-5-slim-disc-edition-spielkonsole-39726201"),
     # ===================== PS5 PRO =====================
-    ("Pro", "PlayStation Direct", "PS5 Pro",
-     "https://direct.playstation.com/de-de/buy-consoles/playstation5-pro-console"),
-    ("Pro", "PlayStation Direct", "PS5 Pro 2 TB",
-     "https://direct.playstation.com/de-de/buy-consoles/playstation5-pro-console-2-tb"),
+    ("Pro", "PlayStation Store (Sony)", "PS5 Pro",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01847_03-PS5PROBASEB2ZIVE"),
+    ("Pro", "PlayStation Store (Sony)", "PS5 Pro 2 TB",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE01942_39-PS5PROCHASASIRSE"),
+    ("Pro", "PlayStation Store (Sony)", "PS5 Pro – generalüberholt",
+     "https://www.playstation.com/api/pdp-redirect/?locale=de-de&id=PSD001-PSDE00356_47-RECERTIFIE3YQNSE"),
     ("Pro", "MediaMarkt", "PS5 Pro",
      "https://www.mediamarkt.de/de/product/_sony-playstationr5-pro-konsole-2957869.html"),
     ("Pro", "Saturn", "PS5 Pro",
@@ -193,6 +231,24 @@ SCHEMA_META_RE = re.compile(
     r'itemprop=["\']availability["\'][^>]*(?:href|content)=["\'](?:https?://schema\.org/)?(\w+)', re.I)
 
 
+def sony_auswerten(url, ziel, text):
+    """Eigene Erkennung für Sonys Shop: dort steht in den Daten immer „InStock“,
+    entscheidend ist der Kauf-Button des Produkts und die Seitenbeschreibung."""
+    m = re.search(r"(PSD\d{3}-[A-Z0-9_]+-[A-Z0-9]+)", url)
+    pid = m.group(1) if m else ""
+    if "/product/" not in ziel:
+        return "nein", "Produkt im Sony-Shop derzeit nicht gelistet"
+    meta = re.search(r'<meta name="description" content="([^"]*)"', text)
+    if meta and "nicht vorrätig" in meta.group(1).lower():
+        return "nein", "Sony: „Derzeit nicht vorrätig“"
+    cta = re.search(r"GameCTA:([A-Z_]+):[A-Z_]+:" + re.escape(pid), text) if pid else None
+    if cta:
+        if cta.group(1) in ("UNAVAILABLE", "NOT_AVAILABLE", "OUT_OF_STOCK", "SOLD_OUT"):
+            return "nein", f"Sony: Kauf-Button {cta.group(1)}"
+        return "ja", f"Sony: Kauf-Button {cta.group(1)}"
+    return "unklar", "Sony-Seite ohne erkennbaren Kauf-Button"
+
+
 def auswerten(url, code, text):
     """Gibt (zustand, detail) zurück. zustand: ja | nein | blockiert | unklar"""
     t = text.lower()
@@ -252,7 +308,9 @@ def main():
             continue
         try:
             code, text, ziel = seite_laden(url)
-            if urlparse(ziel).netloc.lower() != urlparse(url).netloc.lower():
+            if code < 400 and "playstation.com" in urlparse(url).netloc and "pdp-redirect" in url:
+                zustand, detail = sony_auswerten(url, ziel, text)
+            elif urlparse(ziel).netloc.lower() != urlparse(url).netloc.lower():
                 # Shop leitet auf eine andere Seite um (z. B. Infoseite statt Shop)
                 zustand, detail = "unklar", "Shop leitet auf andere Seite um – derzeit kein Shop-Angebot"
             else:
