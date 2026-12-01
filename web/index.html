@@ -70,6 +70,27 @@ async function holen() {
       d.mac = mac.geprueft;
     }
   } catch (e) { /* Mac-Prüfer nicht aktiv */ }
+  // Weitergeleitete Benachrichtigungs-Mails der Shops (MediaMarkt, Saturn, Galaxus, Caseking)
+  // kommen über ntfy an: Mail an ntfy-ps5-daniel-0165aa-mail@ntfy.sh. Gilt 6 Stunden.
+  try {
+    const txt = await (await fetch("https://ntfy.sh/ps5-daniel-0165aa-mail/json?poll=1&since=6h", { cache: "no-store" })).text();
+    const mails = txt.trim().split("\n").filter(Boolean).map(l => JSON.parse(l)).filter(m => m.event === "message");
+    const SHOPS = ["MediaMarkt", "Saturn", "Galaxus", "Caseking"];
+    for (const m of mails) {
+      const inhalt = ((m.title || "") + " " + (m.message || "")).toLowerCase();
+      const shop = SHOPS.find(s => inhalt.includes(s.toLowerCase()));
+      if (!shop) continue;
+      const kat = /\bpro\b/.test(inhalt) ? "Pro" : /digital/.test(inhalt) ? "Digital"
+                : /disc|laufwerk|1 ?tb/.test(inhalt) ? "Disc" : null;
+      const zeit = new Date(m.time * 1000).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+      d.produkte.forEach(p => {
+        if (p.name === shop && (!kat || p.kategorie === kat)) {
+          p.zustand = "ja"; p.seit = zeit;
+          p.detail = `Laut Benachrichtigungs-Mail von ${shop} (${zeit} Uhr) – bitte schnell prüfen`;
+        }
+      });
+    }
+  } catch (e) { /* keine Mails */ }
   return d;
 }
 async function laden() {
