@@ -56,7 +56,21 @@
 const TEXT = { ja:"verfügbar", nein:"nicht verfügbar", blockiert:"blockiert", unklar:"unklar" };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const KAT = [["Digital","🎮 PS5 Digital Edition"],["Disc","💿 PS5 mit Laufwerk"],["Pro","⭐ PS5 Pro"]];
-const holen = async () => (await fetch("status.json?t=" + Date.now(), { cache: "no-store" })).json();
+async function holen() {
+  const d = await (await fetch("status.json?t=" + Date.now(), { cache: "no-store" })).json();
+  // Ergebnisse vom Mac-mini-Prüfer (für Shops, die GitHub sperren) dazunehmen
+  try {
+    const txt = await (await fetch("https://ntfy.sh/ps5-daniel-0165aa-mac/json?poll=1&since=3h", { cache: "no-store" })).text();
+    const msgs = txt.trim().split("\n").filter(Boolean).map(l => JSON.parse(l)).filter(m => m.event === "message");
+    if (msgs.length) {
+      const mac = JSON.parse(msgs[msgs.length - 1].message);
+      const map = Object.fromEntries(mac.produkte.map(p => [p.u, p]));
+      d.produkte.forEach(p => { const m = map[p.url]; if (m) { p.zustand = m.z; p.detail = `Mac mini (${mac.geprueft}): ${m.d}`; } });
+      d.mac = mac.geprueft;
+    }
+  } catch (e) { /* Mac-Prüfer nicht aktiv */ }
+  return d;
+}
 async function laden() {
   try {
     const d = await holen();
