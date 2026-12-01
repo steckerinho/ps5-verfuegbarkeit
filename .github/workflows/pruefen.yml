@@ -1,0 +1,53 @@
+name: PS5 prüfen
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # alle 5 Minuten (GitHub startet oft etwas später)
+  workflow_dispatch:         # manuell über "Run workflow" startbar
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ps5-pruefen
+  cancel-in-progress: false
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Letzten Stand holen
+        uses: actions/cache/restore@v4
+        with:
+          path: vorher
+          key: status-${{ github.run_id }}
+          restore-keys: status-
+
+      - name: Shops abfragen
+        run: python3 check.py
+
+      - name: Stand merken
+        run: mkdir -p vorher && cp web/status.json vorher/status.json
+
+      - uses: actions/cache/save@v4
+        with:
+          path: vorher
+          key: status-${{ github.run_id }}
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+      - name: Webseite veröffentlichen
+        id: deploy
+        uses: actions/deploy-pages@v4
