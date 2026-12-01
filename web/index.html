@@ -42,6 +42,8 @@
   .karte li { background:#232731; border-left-color:var(--ja); }
   a.alle { display:block; margin:18px 16px 8px; text-align:center; padding:12px; border-radius:10px;
            background:#2c313b; color:var(--txt); text-decoration:none; font-weight:600; }
+  .manuell { color:var(--sub); font-size:12px; margin-top:10px; line-height:1.6; }
+  .manuell a { color:#d9b36a; }
 </style>
 </head>
 <body>
@@ -78,14 +80,17 @@ async function laden() {
     document.getElementById("karten").innerHTML = KAT.map(([k, titel]) => {
       const verf = d.produkte.filter(p => p.kategorie === k && p.zustand === "ja");
       const anzahl = new Set(verf.map(p => p.name)).size;
-      const text = anzahl === 0 ? "Aktuell nirgends verfügbar"
+      const text = anzahl === 0 ? "Aktuell in keinem geprüften Shop verfügbar"
                  : `Verfügbar in aktuell ${anzahl} ${anzahl === 1 ? "Shop" : "Shops"}`;
       const liste = verf.length ? "<ul>" + verf.map(p => `
         <li class="ja"><div class="text"><div class="shop">${esc(p.name)}</div>
           <div class="modell">${esc(p.modell)}</div>
           <div class="detail">${p.seit ? "seit " + esc(p.seit) : ""}</div></div>
           <a class="zustand" href="${esc(p.url)}" target="_blank" rel="noopener">Zum Shop →</a></li>`).join("") + "</ul>" : "";
-      return `<div class="karte ${anzahl ? "ok" : ""}"><h2>${titel}</h2><div class="zahl">${text}</div>${liste}</div>`;
+      const manuell = d.produkte.filter(p => p.kategorie === k && p.zustand === "blockiert");
+      const mz = manuell.length ? `<div class="manuell">Selbst nachsehen (keine automatische Abfrage möglich): ` +
+        manuell.map(p => `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)} – ${esc(p.modell)}</a>`).join(" · ") + `</div>` : "";
+      return `<div class="karte ${anzahl ? "ok" : ""}"><h2>${titel}</h2><div class="zahl">${text}</div>${liste}${mz}</div>`;
     }).join("");
   } catch (e) {
     document.getElementById("info").textContent = "Noch keine Daten – die erste Prüfung läuft gleich.";
