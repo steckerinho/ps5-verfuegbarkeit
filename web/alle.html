@@ -51,9 +51,9 @@
   <div style="margin-top:8px"><a href="./" style="color:var(--sub)">← zurück zur Übersicht</a></div>
 </header>
 <div id="liste"></div>
-<footer>Grün = verfügbar · Rot = nicht verfügbar · Orange = Shop blockt die automatische Abfrage · Grau = unklar</footer>
+<footer>Grün = verfügbar · Rot = nicht verfügbar · Orange = selbst prüfen (Shop lässt keine automatische Abfrage zu) · Grau = unklar</footer>
 <script>
-const TEXT = { ja:"verfügbar", nein:"nicht verfügbar", blockiert:"blockiert", unklar:"unklar" };
+const TEXT = { ja:"verfügbar", nein:"nicht verfügbar", blockiert:"selbst prüfen", unklar:"unklar" };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const KAT = [["Digital","🎮 PS5 Digital Edition"],["Disc","💿 PS5 mit Laufwerk"],["Pro","⭐ PS5 Pro"]];
 async function holen() {
@@ -77,7 +77,7 @@ async function laden() {
     document.getElementById("info").textContent = `Zuletzt geprüft: ${d.geprueft} Uhr · ${d.produkte.length} Seiten`;
     const zeile = p => `
       <li class="${esc(p.zustand)}"><div class="text"><div class="shop">${esc(p.name)}</div>
-        <div class="modell">${esc(p.modell)}</div><div class="detail">${esc(p.detail)}</div></div>
+        <div class="modell">${esc(p.modell)}</div><div class="detail">${p.zustand === "blockiert" ? "Shop lässt keine automatische Abfrage zu – über den Knopf selbst nachsehen" : esc(p.detail)}</div></div>
         <a class="zustand" href="${esc(p.url)}" target="_blank" rel="noopener">${TEXT[p.zustand] || esc(p.zustand)}</a></li>`;
     document.getElementById("liste").innerHTML = KAT.map(([k, titel]) => {
       const teil = d.produkte.filter(p => p.kategorie === k);
