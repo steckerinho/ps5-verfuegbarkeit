@@ -91,6 +91,13 @@ async function holen() {
       });
     }
   } catch (e) { /* keine Mails */ }
+  // Shops ohne automatische Abfrage: ohne Benachrichtigungs-Mail gelten sie als nicht verfügbar
+  d.produkte.forEach(p => {
+    if (p.zustand === "blockiert") {
+      p.zustand = "nein";
+      p.detail = "Keine Verfügbarkeits-Mail vom Shop erhalten (Prüfung per Shop-Benachrichtigung)";
+    }
+  });
   return d;
 }
 async function laden() {
