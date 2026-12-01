@@ -178,14 +178,14 @@ def seite_laden(url):
     })
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
-            code, daten, enc = r.status, r.read(), r.headers.get("Content-Encoding", "")
+            code, daten, enc, ziel = r.status, r.read(), r.headers.get("Content-Encoding", ""), r.geturl()
     except urllib.error.HTTPError as e:
-        code, daten, enc = e.code, e.read() or b"", e.headers.get("Content-Encoding", "")
+        code, daten, enc, ziel = e.code, e.read() or b"", e.headers.get("Content-Encoding", ""), url
     if enc == "gzip":
         daten = gzip.decompress(daten)
     elif enc == "deflate":
         daten = zlib.decompress(daten)
-    return code, daten.decode("utf-8", errors="replace")
+    return code, daten.decode("utf-8", errors="replace"), ziel
 
 
 SCHEMA_RE = re.compile(r'"availability"\s*:\s*"(?:https?://schema\.org/)?(\w+)"', re.I)
@@ -251,8 +251,12 @@ def main():
         if not url:
             continue
         try:
-            code, text = seite_laden(url)
-            zustand, detail = auswerten(url, code, text)
+            code, text, ziel = seite_laden(url)
+            if urlparse(ziel).netloc.lower() != urlparse(url).netloc.lower():
+                # Shop leitet auf eine andere Seite um (z. B. Infoseite statt Shop)
+                zustand, detail = "unklar", "Shop leitet auf andere Seite um – derzeit kein Shop-Angebot"
+            else:
+                zustand, detail = auswerten(url, code, text)
         except Exception as e:
             zustand, detail = "unklar", f"Fehler: {type(e).__name__}"
         alt = vorher.get(url, {})
